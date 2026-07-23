@@ -20,7 +20,7 @@ jobs:
     - name: Build
       run: |
         mkdir build && cd build
-        cmake -DWRAPSLASH_BUILD_TESTS=ON ..
+        cmake -DWRAPSLASH_BUILD_TESTS=ON -DWRAPSLASH_BUILD_EXAMPLES=ON ..
         cmake --build .
 
     - name: Test
@@ -40,7 +40,7 @@ jobs:
     - name: Build
       run: |
         mkdir build && cd build
-        cmake -DWRAPSLASH_BUILD_TESTS=ON ..
+        cmake -DWRAPSLASH_BUILD_TESTS=ON -DWRAPSLASH_BUILD_EXAMPLES=ON ..
         cmake --build .
 
     - name: Test
@@ -53,23 +53,22 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install vcpkg
+    - name: Setup vcpkg
       run: |
         git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
         C:\vcpkg\bootstrap-vcpkg.bat
-
-    - name: Install dependencies
-      run: |
-        C:\vcpkg\vcpkg.exe install curl:x64-windows nlohmann-json:x64-windows openssl:x64-windows
+      shell: cmd
 
     - name: Build
       run: |
         mkdir build
         cd build
-        cmake -DWRAPSLASH_BUILD_TESTS=ON -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake ..
+        cmake -DWRAPSLASH_BUILD_TESTS=ON -DWRAPSLASH_BUILD_EXAMPLES=ON -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake ..
         cmake --build . --config Release
+      shell: cmd
 
     - name: Test
       run: |
         cd build
         ctest --output-on-failure -C Release
+      shell: cmd
