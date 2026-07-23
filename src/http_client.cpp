@@ -11,7 +11,7 @@
 namespace {
 
 size_t write_callback(char* ptr, size_t size, size_t nmemb, std::string* data) {
-    if (nmemb != 0 && size > std::numeric_limits<size_t>::max() / nmemb) {
+    if (nmemb != 0 && size > (std::numeric_limits<size_t>::max)() / nmemb) {
         return 0;
     }
     size_t total = size * nmemb;
@@ -20,7 +20,7 @@ size_t write_callback(char* ptr, size_t size, size_t nmemb, std::string* data) {
 }
 
 size_t header_callback(char* buffer, size_t size, size_t nitems, void* userdata) {
-    if (nitems != 0 && size > std::numeric_limits<size_t>::max() / nitems) {
+    if (nitems != 0 && size > (std::numeric_limits<size_t>::max)() / nitems) {
         return 0;
     }
     size_t total = size * nitems;

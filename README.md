@@ -1,6 +1,11 @@
 # WrapSplash++ v1.0.0
 
-[![license](https://img.shields.io/github/license/Sandeepv68/wrapsplash-cpp.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/blob/master/LICENSE) ![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg) ![cpp version](https://img.shields.io/badge/C%2B%2B-17-blue.svg) [![CI](https://github.com/Sandeepv68/wrapsplash-cpp/workflows/CI/badge.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/actions?query=workflow%3ACI) ![GitHub issues](https://img.shields.io/github/issues/Sandeepv68/wrapsplash-cpp.svg) ![GitHub forks](https://img.shields.io/github/forks/Sandeepv68/wrapsplash-cpp.svg) ![GitHub stars](https://img.shields.io/github/stars/Sandeepv68/wrapsplash-cpp.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
+[![CI](https://github.com/Sandeepv68/wrapsplash-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/actions/workflows/ci.yml)
+[![GitHub issues](https://img.shields.io/github/issues/Sandeepv68/wrapsplash-cpp.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/issues)
+[![GitHub forks](https://img.shields.io/github/forks/Sandeepv68/wrapsplash-cpp.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/Sandeepv68/wrapsplash-cpp.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/stargazers)
 
 WrapSplash++ is a simple, synchronous API wrapper for the popular [Unsplash](https://unsplash.com/) platform. The library is written in **C++17**, built with **CMake**, and can be used in any C++ project. This is a C++ port of the popular [wrapsplash](https://www.npmjs.com/package/wrapsplash) TypeScript library.
 Unsplash provides beautiful high quality free images and photos that you can download and use for any project without any attribution.
