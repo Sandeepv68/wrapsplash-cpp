@@ -1,0 +1,12 @@
+{
+  "name": "wrapsplash-cpp",
+  "version": "1.0.0",
+  "description": "A C++17 wrapper for the Unsplash API",
+  "license": "MIT",
+  "supports": "!(uwp|arm)",
+  "dependencies": [
+    "curl",
+    "nlohmann-json",
+    "openssl"
+  ]
+}

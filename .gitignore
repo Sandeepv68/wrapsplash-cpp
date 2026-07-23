@@ -1,0 +1,51 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Compiled objects
+*.obj
+*.o
+*.a
+*.lib
+*.dll
+*.dylib
+*.so
+*.exe
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+install_manifest.txt
+
+# Package files
+*.tar.gz
+*.zip
+
+# vcpkg
+vcpkg_installed/
+
+# Conan
+conan_provider.cmake
+conanbuildinfo.*
+conaninfo.txt
+graph_info.json
+
+# MSYS2
+InstallationLog.txt
+
+# OS files
+.DS_Store
+Thumbs.db
