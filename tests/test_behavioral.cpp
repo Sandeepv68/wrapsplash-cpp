@@ -20,27 +20,27 @@ protected:
 
 TEST_F(HttpClientTest, GetRequestReturns200) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/get", "GET");
+    auto response = client.request("https://postman-echo.com/get", "GET");
     EXPECT_EQ(response.status_code, 200);
     EXPECT_FALSE(response.body.empty());
 }
 
 TEST_F(HttpClientTest, PostRequestReturns200) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/post", "POST", {}, "{\"key\":\"value\"}");
+    auto response = client.request("https://postman-echo.com/post", "POST", {}, "{\"key\":\"value\"}");
     EXPECT_EQ(response.status_code, 200);
     EXPECT_FALSE(response.body.empty());
 }
 
 TEST_F(HttpClientTest, GetRequestReturns404) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/status/404", "GET");
+    auto response = client.request("https://postman-echo.com/status/404", "GET");
     EXPECT_EQ(response.status_code, 404);
 }
 
 TEST_F(HttpClientTest, QueryParamsAreUrlEncoded) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/get", "GET", {{"key", "value with spaces"}});
+    auto response = client.request("https://postman-echo.com/get", "GET", {{"key", "value with spaces"}});
     EXPECT_EQ(response.status_code, 200);
     auto json_response = json::parse(response.body);
     EXPECT_EQ(json_response["args"]["key"], "value with spaces");
@@ -48,7 +48,7 @@ TEST_F(HttpClientTest, QueryParamsAreUrlEncoded) {
 
 TEST_F(HttpClientTest, MultipleQueryParamsAreHandled) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/get", "GET",
+    auto response = client.request("https://postman-echo.com/get", "GET",
         {{"page", "1"}, {"per_page", "10"}, {"query", "hello"}});
     EXPECT_EQ(response.status_code, 200);
     auto json_response = json::parse(response.body);
@@ -59,7 +59,7 @@ TEST_F(HttpClientTest, MultipleQueryParamsAreHandled) {
 
 TEST_F(HttpClientTest, EmptyQueryParamsNotAddedToUrl) {
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/get", "GET", {{"empty", ""}});
+    auto response = client.request("https://postman-echo.com/get", "GET", {{"empty", ""}});
     EXPECT_EQ(response.status_code, 200);
     auto json_response = json::parse(response.body);
     EXPECT_FALSE(json_response["args"].contains("empty"));
@@ -68,7 +68,7 @@ TEST_F(HttpClientTest, EmptyQueryParamsNotAddedToUrl) {
 TEST_F(HttpClientTest, HeadersAreSent) {
     config.headers["X-Custom-Header"] = "test-value";
     wrapsplash::HttpClient client(config);
-    auto response = client.request("https://httpbin.org/headers", "GET");
+    auto response = client.request("https://postman-echo.com/headers", "GET");
     EXPECT_EQ(response.status_code, 200);
     auto json_response = json::parse(response.body);
     EXPECT_EQ(json_response["headers"]["X-Custom-Header"], "test-value");
