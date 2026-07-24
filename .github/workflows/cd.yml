@@ -1,0 +1,138 @@
+name: CD
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build release (Docker)
+      run: |
+        docker compose build
+        docker compose run build
+
+    - name: Package artifacts
+      run: |
+        docker compose run --rm build sh -c "
+          tar -czf /app/wrapsplash++-linux-x64.tar.gz \
+            -C /app/build lib/libwrapsplash++.a \
+            -C /app include/wrapsplash
+        "
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: linux-x64
+        path: wrapsplash++-linux-x64.tar.gz
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: brew install cmake curl nlohmann-json openssl
+
+    - name: Build
+      run: |
+        cmake -B build -DCMAKE_BUILD_TYPE=Release \
+          -DWRAPSLASH_BUILD_TESTS=OFF -DWRAPSLASH_BUILD_EXAMPLES=OFF
+        cmake --build build --config Release
+
+    - name: Package artifacts
+      run: |
+        tar -czf wrapsplash++-macos-arm64.tar.gz \
+          -C build lib/libwrapsplash++.a \
+          -C .. include/wrapsplash
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: macos-arm64
+        path: wrapsplash++-macos-arm64.tar.gz
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup vcpkg
+      run: |
+        git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+        C:\vcpkg\bootstrap-vcpkg.bat
+      shell: cmd
+
+    - name: Build
+      run: |
+        cmake -B build -DCMAKE_BUILD_TYPE=Release ^
+          -DWRAPSLASH_BUILD_TESTS=OFF -DWRAPSLASH_BUILD_EXAMPLES=OFF ^
+          -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+        cmake --build build --config Release
+      shell: cmd
+
+    - name: Package artifacts
+      run: |
+        Compress-Archive -Path build\Release\wrapsplash++.lib, include\wrapsplash\* `
+          -DestinationPath wrapsplash++-windows-x64.zip
+      shell: pwsh
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: windows-x64
+        path: wrapsplash++-windows-x64.zip
+
+  release:
+    needs: [build-linux, build-macos, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Download all artifacts
+      uses: actions/download-artifact@v4
+      with:
+        path: artifacts
+
+    - name: Generate changelog
+      id: changelog
+      run: |
+        TAG="${GITHUB_REF#refs/tags/}"
+        PREV_TAG=$(git tag --sort=-v:refname | grep '^v' | sed -n '2p')
+        if [ -n "$PREV_TAG" ]; then
+          CHANGELOG=$(git log --pretty=format:"- %s (%h)" "$PREV_TAG".."$TAG")
+        else
+          CHANGELOG=$(git log --pretty=format:"- %s (%h)" "$TAG")
+        fi
+        echo "changelog<<EOF" >> "$GITHUB_OUTPUT"
+        echo "$CHANGELOG" >> "$GITHUB_OUTPUT"
+        echo "EOF" >> "$GITHUB_OUTPUT"
+
+    - name: Create release
+      uses: softprops/action-gh-release@v2
+      with:
+        name: WrapSplash++ ${{ github.ref_name }}
+        body: |
+          ## What's Changed
+          ${{ steps.changelog.outputs.changelog }}
+
+          ## Downloads
+          | Platform | Archive |
+          |----------|---------|
+          | Linux x64 | `wrapsplash++-linux-x64.tar.gz` |
+          | macOS ARM64 | `wrapsplash++-macos-arm64.tar.gz` |
+          | Windows x64 | `wrapsplash++-windows-x64.zip` |
+        files: |
+          artifacts/linux-x64/*
+          artifacts/macos-arm64/*
+          artifacts/windows-x64/*
+        draft: false
+        prerelease: false

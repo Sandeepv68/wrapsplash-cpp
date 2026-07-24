@@ -22,6 +22,7 @@ Before using the Unsplash API, you need to **register as a developer** and **rea
 * [Installation](#installation)
 * [Sample Usage](#sample-usage)
 * [Development](#development)
+* [Docker](#docker)
 * [New API aliases](#new-api-aliases)
 * [Dependency](#dependency)
 * [Changelog](#changelog)
@@ -136,6 +137,34 @@ cmake -DWRAPSLASH_BUILD_TESTS=ON ..
 cmake --build .
 ctest
 ```
+
+### Docker
+
+You can build and test the project entirely inside Docker, which avoids installing dependencies on your host machine.
+
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) must be running.
+
+**Build the project:**
+```sh
+docker compose run build
+```
+
+**Run the tests:**
+```sh
+docker compose run test
+```
+
+**Build and test in one shot:**
+```sh
+docker compose up build test
+```
+
+On subsequent runs, Docker caches the dependency layer and preserves compiled objects in a named volume (`build-cache`), so only changed source files are recompiled.
+
+**How it works:**
+- `Dockerfile` installs all build dependencies (cmake, g++, curl, nlohmann-json, openssl, googletest) on Ubuntu 24.04.
+- `docker-compose.yml` mounts your source code into the container and uses a `build-cache` volume for the build directory, enabling incremental builds.
+- `.dockerignore` keeps the Docker build context small by excluding `build/`, `.git/`, IDE files, etc.
 
 ### New API aliases
 The library includes more descriptive convenience methods such as `get_photo`, `get_random_photo`, `create_collection`, and `update_collection`. The original method names remain available for backward compatibility.
