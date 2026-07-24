@@ -1,5 +1,7 @@
 # WrapSplash++ v1.0.0
 
+![WrapSplash++ Logo](assets/logo.png)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)](https://en.cppreference.com/w/cpp/17)
 [![CI](https://github.com/Sandeepv68/wrapsplash-cpp/actions/workflows/ci.yml/badge.svg)](https://github.com/Sandeepv68/wrapsplash-cpp/actions/workflows/ci.yml)
