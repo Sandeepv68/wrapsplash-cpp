@@ -12,21 +12,11 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Install dependencies
+    - name: Build and test (Docker)
       run: |
-        sudo apt-get update
-        sudo apt-get install -y cmake build-essential libcurl4-openssl-dev nlohmann-json3-dev libssl-dev
-
-    - name: Build
-      run: |
-        mkdir build && cd build
-        cmake -DWRAPSLASH_BUILD_TESTS=ON -DWRAPSLASH_BUILD_EXAMPLES=ON ..
-        cmake --build .
-
-    - name: Test
-      run: |
-        cd build
-        ctest --output-on-failure
+        docker compose build
+        docker compose run build
+        docker compose run test
 
   build-macos:
     runs-on: macos-latest

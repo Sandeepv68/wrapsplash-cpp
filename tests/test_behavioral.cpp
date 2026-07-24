@@ -4,6 +4,8 @@
 #include <wrapsplash/url_config.hpp>
 #include <nlohmann/json.hpp>
 #include <cstdlib>
+#include <algorithm>
+#include <cctype>
 
 using json = nlohmann::json;
 
@@ -71,7 +73,17 @@ TEST_F(HttpClientTest, HeadersAreSent) {
     auto response = client.request("https://postman-echo.com/headers", "GET");
     EXPECT_EQ(response.status_code, 200);
     auto json_response = json::parse(response.body);
-    EXPECT_EQ(json_response["headers"]["X-Custom-Header"], "test-value");
+    bool found = false;
+    for (auto& [key, value] : json_response["headers"].items()) {
+        std::string lower_key = key;
+        std::transform(lower_key.begin(), lower_key.end(), lower_key.begin(), ::tolower);
+        if (lower_key == "x-custom-header") {
+            EXPECT_EQ(value.get<std::string>(), "test-value");
+            found = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(found) << "X-Custom-Header not found in response headers";
 }
 
 TEST_F(HttpClientTest, InvalidUrlThrows) {

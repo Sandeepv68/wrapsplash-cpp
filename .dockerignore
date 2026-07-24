@@ -1,0 +1,16 @@
+build/
+out/
+cmake-build-*/
+.git/
+.github/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+vcpkg_installed/
+conan_provider.cmake
+conanbuildinfo.*
+conaninfo.txt
+graph_info.json
+InstallationLog.txt

@@ -1,0 +1,29 @@
+services:
+  build:
+    build:
+      context: .
+      target: base
+    volumes:
+      - .:/app
+      - build-cache:/app/build
+    working_dir: /app
+    command: >
+      sh -c "
+        cmake -B build -DWRAPSLASH_BUILD_TESTS=ON -DWRAPSLASH_BUILD_EXAMPLES=ON &&
+        cmake --build build -j$$(nproc)
+      "
+
+  test:
+    build:
+      context: .
+      target: base
+    volumes:
+      - .:/app
+      - build-cache:/app/build
+    working_dir: /app
+    command: ctest --test-dir build --output-on-failure
+    depends_on:
+      - build
+
+volumes:
+  build-cache:
